@@ -39,7 +39,7 @@
     <text x="97" y="76" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">iranrouter.com/v1</text>
     <text x="97" y="106" text-anchor="middle" fill="#8fb0ee" font-family="ui-monospace, monospace" font-size="12">Bearer ir-***</text>
     <text x="97" y="134" text-anchor="middle" fill="#c8d4ec" font-family="ui-sans-serif, sans-serif" font-size="12">HTTPS + Safe Redirects</text>
-    <text x="97" y="158" text-anchor="middle" fill="#5cd094" font-family="ui-sans-serif, sans-serif" font-size="12">Rial Billing · 570+ Models</text>
+    <text x="97" y="158" text-anchor="middle" fill="#5cd094" font-family="ui-sans-serif, sans-serif" font-size="12">Rial Billing · 500+ Models</text>
   </g>
 
   <path d="M892 150 H924 M892 196 H924 M892 242 H924" stroke="#5cd094" stroke-width="2"/>
@@ -53,6 +53,6 @@
     <rect y="58" width="144" height="44" fill="#1b2c4c" stroke="#8fb0ee"/>
     <text x="72" y="85" text-anchor="middle" fill="#ffffff">Claude / GPT</text>
     <rect y="116" width="144" height="44" fill="#1b2c4c" stroke="#f0a35e"/>
-    <text x="72" y="143" text-anchor="middle" fill="#ffffff">Gemini / 570+</text>
+    <text x="72" y="143" text-anchor="middle" fill="#ffffff">Gemini / 500+</text>
   </g>
 </svg>

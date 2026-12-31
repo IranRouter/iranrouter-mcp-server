@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.IranRouter/mcp-server",
+  "title": "IranRouter MCP Server",
+  "description": "Zero-dep MCP server for IranRouter (500+ AI models): search, second opinion, compare, and health.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/IranRouter/iranrouter-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@iranrouter/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "IRANROUTER_API_KEY",
+          "description": "Your IranRouter ir- API key from iranrouter.com.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "IRANROUTER_PLAN",
+          "description": "Plan type: 'free' (default, uses :free models) or 'paid' (pay-as-you-go).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

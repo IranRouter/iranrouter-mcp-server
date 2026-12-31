@@ -1,0 +1,42 @@
+name: Publish to npm (Trusted Publishing)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Test and publish @iranrouter/mcp-server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Upgrade npm for OIDC Trusted Publishing
+        run: npm install -g npm@latest
+      - name: Verify package.json and server.json versions match tag
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const srv = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            const tag = (process.env.GITHUB_REF_NAME || "").replace(/^v/, "");
+            if (pkg.version !== tag || srv.version !== tag || srv.packages[0].version !== tag) {
+              throw new Error(`Version mismatch: tag=${tag} pkg=${pkg.version} server=${srv.version}`);
+            }
+            console.log("Versions verified:", tag);
+          '
+      - name: Run offline unit tests
+        run: npm test
+      - name: Stage publish via npm Trusted Publishing (OIDC, no NPM_TOKEN)
+        run: npm stage publish --access public

@@ -1,14 +1,18 @@
 {
-  "name": "iranrouter-mcp-server",
+  "name": "@iranrouter/mcp-server",
   "version": "1.0.0",
-  "description": "Zero-dependency Model Context Protocol (MCP) server for IranRouter (iranrouter.com): search 570+ models, get second opinions, compare models side-by-side, and run health checks inside Cursor, Claude Desktop, Windsurf, and Antigravity.",
+  "mcpName": "io.github.IranRouter/mcp-server",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for IranRouter (iranrouter.com): search 500+ models, get second opinions, compare models side-by-side, and run health checks inside Cursor, Claude Desktop, Windsurf, and Antigravity.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "IranRouter <contact@iranrouter.com>",
   "homepage": "https://iranrouter.github.io/iranrouter-mcp-server/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IranRouter/iranrouter-mcp-server.git"
+    "url": "git+https://github.com/IranRouter/iranrouter-mcp-server.git"
   },
   "keywords": [
     "iranrouter",
@@ -27,7 +31,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "iranrouter-mcp": "./bin/iranrouter-mcp.mjs"
+    "iranrouter-mcp": "bin/iranrouter-mcp.mjs"
   },
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
@@ -41,6 +45,7 @@
     "bin/",
     "src/",
     "types/",
+    "server.json",
     "README.md",
     "LICENSE"
   ],

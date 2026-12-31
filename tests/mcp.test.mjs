@@ -273,5 +273,21 @@ test("repository SVGs, GitHub Pages site, brand spelling, and secrets hygiene", 
       }
     }
   }
+  const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
+  assert.equal(pkg.name, "@iranrouter/mcp-server");
+  assert.equal(pkg.publishConfig?.access, "public");
+  assert.equal(pkg.mcpName, "io.github.IranRouter/mcp-server");
+
+  const srv = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "server.json"), "utf8"));
+  assert.equal(srv.name, pkg.mcpName);
+  assert.equal(srv.version, pkg.version);
+  assert.ok(srv.description.length <= 100, `server.json description exceeds 100 chars (${srv.description.length})`);
+  assert.equal(srv.packages[0].registryType, "npm");
+  assert.equal(srv.packages[0].identifier, pkg.name);
+  assert.equal(srv.packages[0].transport.type, "stdio");
+  const apiKeyEnv = srv.packages[0].environmentVariables.find((e) => e.name === "IRANROUTER_API_KEY");
+  assert.equal(apiKeyEnv?.isSecret, true);
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, ".github", "workflows", "publish.yml")));
+
   walk(REPO_ROOT);
 });

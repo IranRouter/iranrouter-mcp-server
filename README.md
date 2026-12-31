@@ -5,8 +5,8 @@
 <h1 align="center">iranrouter-mcp-server</h1>
 
 <p align="center">
-  <strong>سرور رسمی و صفر-وابستگی MCP برای اتصال Cursor، Claude Desktop، Windsurf و Antigravity به بیش از ۵۷۰ مدل درگاه ایران روتر (<a href="https://iranrouter.com/fa?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server">iranrouter.com</a>)</strong><br>
-  Zero-dependency Model Context Protocol (MCP) server for <a href="https://iranrouter.com/en?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server">IranRouter</a>: search 570+ models, get second opinions, compare models side-by-side, and run zero-cost health checks.
+  <strong>سرور رسمی و صفر-وابستگی MCP برای اتصال Cursor، Claude Desktop، Windsurf و Antigravity به بیش از ۵۰۰ مدل درگاه ایران روتر (<a href="https://iranrouter.com/fa?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server">iranrouter.com</a>)</strong><br>
+  Zero-dependency Model Context Protocol (MCP) server for <a href="https://iranrouter.com/en?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server">IranRouter</a>: search 500+ models, get second opinions, compare models side-by-side, and run zero-cost health checks.
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 
 ## راهنمای فارسی
 
-پکیج **`iranrouter-mcp-server`** یک سرور رسمی **Model Context Protocol (MCP)** بدون هیچ وابستگی خارجی (فقط Node.js 20+) است که به ابزارهایی مثل **Cursor**، **Claude Desktop**، **Claude Code**، **Windsurf**، **Cline** و **Antigravity** اجازه می‌دهد مستقیم از داخل چت IDE به بیش از ۵۷۰ مدل درگاه رسمی **ایران روتر** ([iranrouter.com](https://iranrouter.com/fa?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server)) با یک کلید `ir-` و پرداخت ریالی وصل شوند.
+پکیج **`iranrouter-mcp-server`** یک سرور رسمی **Model Context Protocol (MCP)** بدون هیچ وابستگی خارجی (فقط Node.js 20+) است که به ابزارهایی مثل **Cursor**، **Claude Desktop**، **Claude Code**، **Windsurf**، **Cline** و **Antigravity** اجازه می‌دهد مستقیم از داخل چت IDE به بیش از ۵۰۰ مدل درگاه رسمی **ایران روتر** ([iranrouter.com](https://iranrouter.com/fa?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server)) با یک کلید `ir-` و پرداخت ریالی وصل شوند.
 
 > تنها وب‌سایت رسمی برند ایران روتر [iranrouter.com](https://iranrouter.com/fa?utm_source=github&utm_medium=readme&utm_campaign=iranrouter-mcp-server) است.
 
@@ -41,7 +41,7 @@
 
 | ابزار | هزینه توکن | کاربرد |
 | --- | --- | --- |
-| `iranrouter_list_models` | **صفر** | جست‌وجو و فیلتر زنده در ۵۷۰+ مدل ایران روتر (بر اساس کلمه کلیدی، ارائه‌دهنده مثل `deepseek` / `anthropic` یا فیلتر `onlyFree`). |
+| `iranrouter_list_models` | **صفر** | جست‌وجو و فیلتر زنده در بیش از ۵۰۰ مدل ایران روتر (بر اساس کلمه کلیدی، ارائه‌دهنده مثل `deepseek` / `anthropic` یا فیلتر `onlyFree`). |
 | `iranrouter_ask_model` | مصرفی | گرفتن نظر دوم (Second Opinion) یا بازبینی کد از هر مدل دلخواه با محافظ پلن (`free` / `paid`). |
 | `iranrouter_compare_models` | مصرفی | ارسال هم‌زمان یک پرامپت به ۲ تا ۳ مدل به صورت موازی و مقایسه پاسخ، زمان پاسخ‌گویی (`latencyMs`) و مصرف توکن. |
 | `iranrouter_check_health` | **صفر** | بررسی سلامت `IRANROUTER_API_KEY`، `IRANROUTER_BASE_URL` و `IRANROUTER_PLAN` همراه با تست اتصال `GET /v1/models`. |
