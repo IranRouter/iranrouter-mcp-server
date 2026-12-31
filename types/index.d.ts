@@ -1,5 +1,5 @@
 export declare const SERVER_NAME: "iranrouter-mcp-server";
-export declare const SERVER_VERSION: "1.0.0";
+export declare const SERVER_VERSION: "1.0.1";
 export declare const MCP_PROTOCOL_VERSION: "2025-03-26";
 export declare const DEFAULT_BASE_URL: "https://iranrouter.com/v1";
 export declare const DEFAULT_FAST_MODEL_FREE: "deepseek/deepseek-v4-flash:free";

@@ -281,6 +281,8 @@ test("repository SVGs, GitHub Pages site, brand spelling, and secrets hygiene", 
   const srv = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "server.json"), "utf8"));
   assert.equal(srv.name, pkg.mcpName);
   assert.equal(srv.version, pkg.version);
+  assert.equal(srv.packages[0].version, pkg.version);
+  assert.equal(SERVER_VERSION, pkg.version);
   assert.ok(srv.description.length <= 100, `server.json description exceeds 100 chars (${srv.description.length})`);
   assert.equal(srv.packages[0].registryType, "npm");
   assert.equal(srv.packages[0].identifier, pkg.name);

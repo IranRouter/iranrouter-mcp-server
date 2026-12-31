@@ -1,6 +1,6 @@
 {
   "name": "@iranrouter/mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.IranRouter/mcp-server",
   "description": "Zero-dependency Model Context Protocol (MCP) server for IranRouter (iranrouter.com): search 500+ models, get second opinions, compare models side-by-side, and run health checks inside Cursor, Claude Desktop, Windsurf, and Antigravity.",
   "type": "module",

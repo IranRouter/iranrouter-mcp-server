@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "iranrouter": {
-      "command": "node",
-      "args": ["/absolute/path/to/iranrouter-mcp-server/bin/iranrouter-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "@iranrouter/mcp-server"],
       "env": {
         "IRANROUTER_API_KEY": "ir-...",
         "IRANROUTER_PLAN": "free"

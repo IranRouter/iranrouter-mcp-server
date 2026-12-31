@@ -4,7 +4,7 @@
  */
 
 export const SERVER_NAME = "iranrouter-mcp-server";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.0.1";
 export const MCP_PROTOCOL_VERSION = "2025-03-26";
 
 export const DEFAULT_BASE_URL = "https://iranrouter.com/v1";
