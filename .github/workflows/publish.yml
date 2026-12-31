@@ -38,5 +38,5 @@ jobs:
           '
       - name: Run offline unit tests
         run: npm test
-      - name: Publish via npm Trusted Publishing (OIDC, no NPM_TOKEN)
-        run: npm publish --provenance --access public
+      - name: Stage publish via npm Trusted Publishing (OIDC, no NPM_TOKEN)
+        run: npm stage publish --access public

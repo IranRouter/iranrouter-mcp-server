@@ -12,7 +12,7 @@
   "homepage": "https://iranrouter.github.io/iranrouter-mcp-server/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IranRouter/iranrouter-mcp-server.git"
+    "url": "git+https://github.com/IranRouter/iranrouter-mcp-server.git"
   },
   "keywords": [
     "iranrouter",
@@ -31,7 +31,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "iranrouter-mcp": "./bin/iranrouter-mcp.mjs"
+    "iranrouter-mcp": "bin/iranrouter-mcp.mjs"
   },
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
