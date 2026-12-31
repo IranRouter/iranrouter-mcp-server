@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="290" viewBox="0 0 1120 290" fill="none">
+  <rect width="1120" height="290" fill="#101829"/>
+  <rect x="16" y="16" width="1088" height="258" stroke="#2c3e66" stroke-width="1.5"/>
+  <text x="42" y="54" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800">Side-by-Side Second Opinion Flow (iranrouter_compare_models)</text>
+  <text x="42" y="76" fill="#f0a35e" font-family="ui-monospace, monospace" font-size="12.5">Parallel fan-out (2–3 models max) · bounded maxTokens · latency &amp; usage per model</text>
+
+  <g transform="translate(42 114)">
+    <rect width="238" height="122" fill="#17233b" stroke="#8fb0ee" stroke-width="1.5"/>
+    <text x="119" y="34" text-anchor="middle" fill="#8fb0ee" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Your IDE Assistant</text>
+    <text x="119" y="64" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12">tools/call:</text>
+    <text x="119" y="86" text-anchor="middle" fill="#f0a35e" font-family="ui-monospace, monospace" font-size="12">iranrouter_compare_models</text>
+    <text x="119" y="108" text-anchor="middle" fill="#c8d4ec" font-family="ui-sans-serif, sans-serif" font-size="11.5">Same prompt -> 2–3 models</text>
+  </g>
+
+  <path d="M280 175 H340" stroke="#f0a35e" stroke-width="2.4"/>
+  <polygon points="340,169 352,175 340,181" fill="#f0a35e"/>
+
+  <g transform="translate(352 104)" font-family="ui-monospace, monospace" font-size="12">
+    <rect width="318" height="42" fill="#17233b" stroke="#5cd094"/>
+    <text x="14" y="26" fill="#5cd094">Model A:</text><text x="88" y="26" fill="#ffffff">deepseek/deepseek-v4-flash</text>
+    <rect y="50" width="318" height="42" fill="#17233b" stroke="#8fb0ee"/>
+    <text x="14" y="76" fill="#8fb0ee">Model B:</text><text x="88" y="76" fill="#ffffff">anthropic/claude-sonnet-4.6</text>
+    <rect y="100" width="318" height="42" fill="#17233b" stroke="#f0a35e"/>
+    <text x="14" y="126" fill="#f0a35e">Model C:</text><text x="88" y="126" fill="#ffffff">google/gemini-2.5-pro</text>
+  </g>
+
+  <path d="M670 125 H734 M670 175 H734 M670 225 H734" stroke="#5cd094" stroke-width="2"/>
+  <polygon points="734,170 746,175 734,180" fill="#5cd094"/>
+
+  <g transform="translate(746 114)">
+    <rect width="332" height="122" fill="#17233b" stroke="#c7682b" stroke-width="1.8"/>
+    <text x="166" y="34" text-anchor="middle" fill="#f0a35e" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Structured MCP Result</text>
+    <text x="166" y="64" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12">• latencyMs &amp; token usage per model</text>
+    <text x="166" y="88" text-anchor="middle" fill="#c8d4ec" font-family="ui-monospace, monospace" font-size="12">• Promise.allSettled fault isolation</text>
+    <text x="166" y="110" text-anchor="middle" fill="#5cd094" font-family="ui-monospace, monospace" font-size="12">• Zero ir- key leaks in output</text>
+  </g>
+</svg>

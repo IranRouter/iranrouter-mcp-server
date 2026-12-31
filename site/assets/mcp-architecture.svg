@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" fill="none">
+  <rect width="1120" height="340" fill="#101829"/>
+  <rect x="16" y="16" width="1088" height="308" stroke="#2c3e66" stroke-width="1.5"/>
+  <text x="42" y="54" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800">iranrouter-mcp-server — MCP Stdio &amp; Security Architecture</text>
+  <text x="42" y="76" fill="#8fb0ee" font-family="ui-monospace, monospace" font-size="12.5">JSON-RPC 2.0 stdio · zero runtime dependencies · secret redaction on every tool response</text>
+
+  <g transform="translate(42 108)">
+    <rect width="230" height="176" fill="#17233b" stroke="#4c78c2" stroke-width="1.5"/>
+    <rect width="230" height="34" fill="#27457f"/>
+    <text x="115" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700">1. MCP Client (IDE)</text>
+    <text x="16" y="64" fill="#e8ecf5" font-family="ui-monospace, monospace" font-size="12.5">• Cursor</text>
+    <text x="16" y="88" fill="#e8ecf5" font-family="ui-monospace, monospace" font-size="12.5">• Claude Desktop / Code</text>
+    <text x="16" y="112" fill="#e8ecf5" font-family="ui-monospace, monospace" font-size="12.5">• Windsurf / Cline</text>
+    <text x="16" y="136" fill="#e8ecf5" font-family="ui-monospace, monospace" font-size="12.5">• Antigravity</text>
+    <text x="16" y="162" fill="#8fb0ee" font-family="ui-monospace, monospace" font-size="11.5">stdio JSON-RPC 2.0</text>
+  </g>
+
+  <path d="M272 196 H322" stroke="#f0a35e" stroke-width="2.5"/>
+  <polygon points="322,190 334,196 322,202" fill="#f0a35e"/>
+
+  <g transform="translate(334 108)">
+    <rect width="302" height="176" fill="#17233b" stroke="#c7682b" stroke-width="1.8"/>
+    <rect width="302" height="34" fill="#c7682b"/>
+    <text x="151" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700">2. iranrouter-mcp-server</text>
+    <text x="16" y="62" fill="#f0a35e" font-family="ui-monospace, monospace" font-size="12">• iranrouter_list_models (free)</text>
+    <text x="16" y="86" fill="#f0a35e" font-family="ui-monospace, monospace" font-size="12">• iranrouter_ask_model</text>
+    <text x="16" y="110" fill="#f0a35e" font-family="ui-monospace, monospace" font-size="12">• iranrouter_compare_models</text>
+    <text x="16" y="134" fill="#5cd094" font-family="ui-monospace, monospace" font-size="12">• iranrouter_check_health</text>
+    <text x="16" y="158" fill="#c8d4ec" font-family="ui-monospace, monospace" font-size="11.5">+ Prompts, Guides &amp; Key Redaction</text>
+  </g>
+
+  <path d="M636 196 H686" stroke="#8fb0ee" stroke-width="2.5"/>
+  <polygon points="686,190 698,196 686,202" fill="#8fb0ee"/>
+
+  <g transform="translate(698 108)">
+    <rect width="194" height="176" fill="#17233b" stroke="#4c78c2" stroke-width="1.5"/>
+    <rect width="194" height="34" fill="#27457f"/>
+    <text x="97" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700">3. IranRouter API</text>
+    <text x="97" y="76" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">iranrouter.com/v1</text>
+    <text x="97" y="106" text-anchor="middle" fill="#8fb0ee" font-family="ui-monospace, monospace" font-size="12">Bearer ir-***</text>
+    <text x="97" y="134" text-anchor="middle" fill="#c8d4ec" font-family="ui-sans-serif, sans-serif" font-size="12">HTTPS + Safe Redirects</text>
+    <text x="97" y="158" text-anchor="middle" fill="#5cd094" font-family="ui-sans-serif, sans-serif" font-size="12">Rial Billing · 570+ Models</text>
+  </g>
+
+  <path d="M892 150 H924 M892 196 H924 M892 242 H924" stroke="#5cd094" stroke-width="2"/>
+  <polygon points="924,145 934,150 924,155" fill="#5cd094"/>
+  <polygon points="924,191 934,196 924,201" fill="#5cd094"/>
+  <polygon points="924,237 934,242 924,247" fill="#5cd094"/>
+
+  <g transform="translate(934 116)" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">
+    <rect width="144" height="44" fill="#1b2c4c" stroke="#5cd094"/>
+    <text x="72" y="27" text-anchor="middle" fill="#ffffff">DeepSeek</text>
+    <rect y="58" width="144" height="44" fill="#1b2c4c" stroke="#8fb0ee"/>
+    <text x="72" y="85" text-anchor="middle" fill="#ffffff">Claude / GPT</text>
+    <rect y="116" width="144" height="44" fill="#1b2c4c" stroke="#f0a35e"/>
+    <text x="72" y="143" text-anchor="middle" fill="#ffffff">Gemini / 570+</text>
+  </g>
+</svg>

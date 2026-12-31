@@ -1,0 +1,53 @@
+{
+  "name": "iranrouter-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for IranRouter (iranrouter.com): search 570+ models, get second opinions, compare models side-by-side, and run health checks inside Cursor, Claude Desktop, Windsurf, and Antigravity.",
+  "type": "module",
+  "license": "MIT",
+  "author": "IranRouter <contact@iranrouter.com>",
+  "homepage": "https://iranrouter.github.io/iranrouter-mcp-server/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IranRouter/iranrouter-mcp-server.git"
+  },
+  "keywords": [
+    "iranrouter",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "cursor",
+    "claude-desktop",
+    "windsurf",
+    "ai-coding",
+    "llm",
+    "persian",
+    "iran"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "iranrouter-mcp": "./bin/iranrouter-mcp.mjs"
+  },
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/iranrouter-mcp.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node -e \"import('./src/index.mjs').then(async m => { const res = await m.checkHealth(); console.log(JSON.stringify(res, null, 2)); })\""
+  },
+  "dependencies": {}
+}

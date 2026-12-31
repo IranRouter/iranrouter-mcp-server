@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+  <title>iranrouter-mcp-server | سرور رسمی MCP ایران روتر برای Cursor و Claude</title>
+  <meta name="description" content="سرور صفر-وابستگی MCP برای اتصال Cursor، Claude Desktop، Windsurf، Cline و Antigravity به بیش از ۵۷۰ مدل درگاه هوش مصنوعی ایران روتر (iranrouter.com) با تولیدکننده تعاملی کانفیگ.">
+  <link rel="canonical" href="https://iranrouter.github.io/iranrouter-mcp-server/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta property="og:title" content="iranrouter-mcp-server | ایران روتر">
+  <meta property="og:description" content="جست‌وجوی ۵۷۰+ مدل، گرفتن نظر دوم (Second Opinion) و مقایسه هم‌زمان مدل‌ها مستقیم در Cursor و Claude Desktop.">
+  <meta property="og:url" content="https://iranrouter.github.io/iranrouter-mcp-server/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("./fonts/Vazirmatn-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #ffffff;
+      --card: #ffffff;
+      --card-alt: #f8f9fc;
+      --well: #f4f6fb;
+      --terminal: #1c212b;
+      --terminal-head: #232936;
+      --terminal-line: #2c3341;
+      --terminal-ink: #d7dbe6;
+      --night: #101829;
+      --ink: #151a26;
+      --ink-2: #465268;
+      --ink-3: #606b7d;
+      --line: #eaecf0;
+      --line-strong: #d2d7e0;
+      --brand: #27457f;
+      --brand-strong: #192e56;
+      --brand-bright: #4c78c2;
+      --brand-tint: #eef3fb;
+      --brand-line: #dce6f7;
+      --copper: #c7682b;
+      --copper-hover: #af5922;
+      --copper-tint: #fff3e8;
+      --copper-ink: #8f4319;
+      --ok: #176b43;
+      --ok-tint: #edf7f1;
+      --radius: 0px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #0d1424;
+        --card: #141d30;
+        --card-alt: #172034;
+        --well: rgba(255, 255, 255, 0.05);
+        --terminal: #0f1522;
+        --terminal-head: #151d2e;
+        --terminal-line: #27324a;
+        --night: #080d18;
+        --ink: #eceef6;
+        --ink-2: #a9b2c6;
+        --ink-3: #8790a6;
+        --line: rgba(180, 195, 235, 0.14);
+        --line-strong: rgba(180, 195, 235, 0.28);
+        --brand: #8fb0ee;
+        --brand-strong: #b3cbf7;
+        --brand-bright: #8fb2f5;
+        --brand-tint: rgba(102, 140, 220, 0.14);
+        --brand-line: rgba(143, 176, 238, 0.26);
+        --copper: #d77a3c;
+        --copper-hover: #e1884d;
+        --copper-tint: rgba(240, 163, 94, 0.15);
+        --copper-ink: #f0a35e;
+        --ok: #5cd094;
+        --ok-tint: rgba(92, 208, 148, 0.14);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --paper: #0d1424;
+      --card: #141d30;
+      --card-alt: #172034;
+      --well: rgba(255, 255, 255, 0.05);
+      --terminal: #0f1522;
+      --terminal-head: #151d2e;
+      --terminal-line: #27324a;
+      --night: #080d18;
+      --ink: #eceef6;
+      --ink-2: #a9b2c6;
+      --ink-3: #8790a6;
+      --line: rgba(180, 195, 235, 0.14);
+      --line-strong: rgba(180, 195, 235, 0.28);
+      --brand: #8fb0ee;
+      --brand-strong: #b3cbf7;
+      --brand-bright: #8fb2f5;
+      --brand-tint: rgba(102, 140, 220, 0.14);
+      --brand-line: rgba(143, 176, 238, 0.26);
+      --copper: #d77a3c;
+      --copper-hover: #e1884d;
+      --copper-tint: rgba(240, 163, 94, 0.15);
+      --copper-ink: #f0a35e;
+      --ok: #5cd094;
+      --ok-tint: rgba(92, 208, 148, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    code, pre, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    :focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+
+    .container { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 68px;
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+    .brand-link:hover { text-decoration: none; }
+    .brand-link svg { height: 26px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--ink-2); }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-copper { background: var(--copper); color: #fff; }
+    .btn-copper:hover { background: var(--copper-hover); }
+    .btn-night { background: var(--night); color: #fff; }
+    .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; }
+
+    .hero { padding: 48px 0 36px; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .hero-copy { max-width: 680px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--copper-ink);
+      background: var(--copper-tint);
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; background: var(--copper); display: inline-block; }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4.1vw, 42px); line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 22px; font-size: 16px; color: var(--ink-2); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      border: 1px solid var(--line-strong);
+      background: var(--card-alt);
+    }
+    .stat { padding: 14px 18px; border-inline-start: 1px solid var(--line); }
+    .stat:first-child { border-inline-start: 0; }
+    .stat strong { display: block; font-size: 20px; font-weight: 800; color: var(--brand); }
+    .stat span { font-size: 12px; color: var(--ink-3); }
+
+    .banner-frame { border: 1px solid var(--line-strong); background: var(--night); overflow: hidden; }
+    .banner-frame img { display: block; width: 100%; height: auto; }
+
+    section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    .sec-head p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+    }
+    .builder-grid > * { min-width: 0; }
+    .builder-controls {
+      padding: 20px;
+      background: var(--card-alt);
+      border-inline-end: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ctrl-label { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 8px; }
+    .seg { display: flex; flex-direction: column; gap: 6px; }
+    .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg button {
+      text-align: right;
+      padding: 9px 12px;
+      background: var(--card);
+      color: var(--ink-2);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-row button { text-align: center; }
+    .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .tip-box {
+      padding: 12px;
+      background: var(--copper-tint);
+      border-inline-start: 4px solid var(--copper);
+      font-size: 12.5px;
+      color: var(--copper-ink);
+    }
+
+    .terminal {
+      background: var(--terminal);
+      color: var(--terminal-ink);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--terminal-head);
+      border-bottom: 1px solid var(--terminal-line);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .terminal-title { font-size: 12.5px; color: #b4bed2; direction: ltr; text-align: left; }
+    .terminal pre {
+      margin: 0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: left;
+      flex: 1;
+      color: #e8ecf5;
+    }
+    .copy-btn {
+      height: 30px;
+      padding: 0 12px;
+      background: #2c3547;
+      color: #fff;
+      border: 1px solid #3c475f;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--copper); border-color: var(--copper); }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .t-card {
+      padding: 20px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-top: 3px solid var(--brand);
+      min-width: 0;
+    }
+    .t-card.accent { border-top-color: var(--copper); }
+    .t-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .t-head h3 { margin: 0; font-size: 15px; font-weight: 800; direction: ltr; }
+    .pill-free { font-size: 11.5px; font-weight: 700; padding: 2px 8px; background: var(--ok-tint); color: var(--ok); }
+    .pill-paid { font-size: 11.5px; font-weight: 700; padding: 2px 8px; background: var(--copper-tint); color: var(--copper-ink); }
+    .t-card p { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+    .t-prompt { font-size: 12.5px; padding: 8px 10px; background: var(--well); border-inline-start: 3px solid var(--brand); color: var(--ink); }
+
+    .diagram-card { border: 1px solid var(--line-strong); background: var(--card); margin-bottom: 24px; }
+    .diagram-card:last-child { margin-bottom: 0; }
+    .diagram-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: var(--card-alt);
+      border-bottom: 1px solid var(--line);
+    }
+    .diagram-bar h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .diagram-tag { font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-tint); padding: 3px 10px; direction: ltr; }
+    .diagram-body { padding: 14px; background: var(--paper); }
+    .diagram-body img { display: block; width: 100%; height: auto; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line-strong); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: right; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--card-alt); font-weight: 800; font-size: 13px; color: var(--ink-2); }
+    tr:last-child td { border-bottom: 0; }
+    .badge-err { display: inline-block; padding: 2px 8px; font-size: 12px; font-weight: 700; background: var(--copper-tint); color: var(--copper-ink); direction: ltr; }
+
+    .repo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .repo-card {
+      padding: 16px 18px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .repo-card:hover { border-color: var(--brand); text-decoration: none; }
+    .repo-card strong { font-size: 14.5px; color: var(--ink); direction: ltr; text-align: right; }
+    .repo-card span { font-size: 13px; color: var(--ink-2); }
+
+    footer { padding: 28px 0 40px; background: var(--card-alt); color: var(--ink-2); font-size: 13.5px; }
+    .footer-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 920px) {
+      .builder-grid { grid-template-columns: minmax(0, 1fr); }
+      .builder-controls { border-inline-end: 0; border-bottom: 1px solid var(--line); }
+      .tools-grid, .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-stats { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .tools-grid, .repo-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-stats { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat { padding: 12px 10px; text-align: center; }
+      .stat strong { font-size: 18px; }
+      .topbar-in { gap: 8px; }
+      .brand-link svg { height: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-in">
+      <a class="brand-link" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=iranrouter-mcp-server&amp;utm_content=header" aria-label="وب‌سایت رسمی ایران روتر">
+        <svg viewBox="0 0 1006.6 274.623" fill="currentColor" aria-hidden="true" focusable="false">
+          <g transform="translate(0 50.327) scale(2.83095)">
+            <rect x="53.42" y="6.47" width="7.93" height="25.64" transform="translate(76.67 -38.1) rotate(90)"></rect>
+            <path d="M22.46,41v7.93s52.42,0,52.42,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39H22.46Z"></path>
+            <path d="M27.4,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7L0,55.85l13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+            <rect x="299.51" y="47.65" width="7.93" height="25.64" transform="translate(363.94 -243) rotate(90)"></rect>
+            <rect x="240.63" width="11.01" height="48.93"></rect>
+            <rect x="344.57" width="11.01" height="48.93"></rect>
+            <rect x="196.08" y="13.7" width="7.93" height="11.01" transform="translate(219.25 -180.84) rotate(90)"></rect>
+            <path d="M194.9,56.5v7.93s14.59,0,14.59,0c13.32,0,24.11-10.79,24.11-24.11V15.24s-11,0-11,0v24.34c0,9.34-7.57,16.92-16.92,16.92h-10.78Z"></path>
+            <path d="M205.18,56.5v7.93h-14.59c-13.32,0-24.11-10.79-24.11-24.11V15.24h11v24.34c0,9.34,7.57,16.92,16.92,16.92h10.78Z"></path>
+            <path d="M275.51,41v7.93s49.49,0,49.49,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39h-45.68Z"></path>
+            <path d="M277.63,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+            <g fill="var(--brand)">
+              <path d="M94.45,29.03v7.31c0,6.42,4.8,11.72,11.01,12.48.51.08,1.04.11,1.57.11h23.13s0-7.93,0-7.93h-19.32c-2.92,0-5.29-2.32-5.38-5.22v-6.19c0-3.55,2.88-6.43,6.43-6.43h29.5s0-7.92,0-7.92h-33.15c-.96,0-1.89.1-2.79.28-6.28,1.29-11,6.85-11,13.51Z"></path>
+              <path d="M141.44,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+              <path d="M159.44,15.24v37.2c0,3.33-1.59,6.45-4.27,8.42l-24.25,18.37-6.36-8.55,16.51-12.55,2.39-1.8,1.19-.91s.08-.07.12-.1c2.31-1.98,3.66-4.87,3.66-7.94V15.24h11.01Z"></path>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="بخش‌های صفحه">
+        <a href="#builder">تولیدکننده کانفیگ</a>
+        <a href="#tools">ابزارهای MCP</a>
+        <a href="#diagrams">معماری</a>
+        <a href="#troubleshooting">رفع خطاها</a>
+        <a href="#ecosystem">پروژه‌های دیگر</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeBtn" class="btn btn-ghost btn-sm" type="button" aria-label="تغییر تم روشن و تاریک">تم تیره</button>
+        <a class="btn btn-copper btn-sm" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=iranrouter-mcp-server&amp;utm_content=nav-cta">دریافت کلید ir-</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span>سرور رسمی و صفر-وابستگی MCP برای ایران روتر</span></div>
+            <h1>اتصال <span class="mono">Cursor</span> و <span class="mono">Claude</span> به ۵۷۰+ مدل ایران روتر با <span class="mono">MCP</span></h1>
+            <p class="lead">
+              جست‌وجوی زنده در مدل‌ها، گرفتن نظر دوم (Second Opinion) از DeepSeek، Claude، GPT و Gemini و مقایسه هم‌زمان تا ۳ مدل
+              مستقیم داخل IDE شما با یک کلید <code class="mono">ir-</code> روی وب‌سایت رسمی ایران روتر
+              (<a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=iranrouter-mcp-server&amp;utm_content=hero-link">iranrouter.com</a>).
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-copper" href="#builder">ساخت کانفیگ MCP</a>
+              <a class="btn btn-night" href="https://github.com/IranRouter/iranrouter-mcp-server">مشاهده مخزن GitHub</a>
+              <a class="btn btn-ghost" href="#tools">مشاهده ۴ ابزار MCP</a>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="ویژگی‌های کلیدی">
+            <div class="stat"><strong>۰</strong><span>وابستگی npm</span></div>
+            <div class="stat"><strong>۴</strong><span>ابزار MCP</span></div>
+            <div class="stat"><strong>+۵۷۰</strong><span>مدل درگاه</span></div>
+          </div>
+        </div>
+        <div class="banner-frame">
+          <img src="./assets/banner.svg" alt="بنر iranrouter-mcp-server برای Cursor و Claude Desktop">
+        </div>
+      </div>
+    </section>
+
+    <section id="builder">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>تولیدکننده تعاملی کانفیگ MCP</h2>
+            <p>IDE و نوع پلن خود را انتخاب کنید تا کانفیگ دقیق و مسیر فایل برای شما ساخته شود.</p>
+          </div>
+          <span class="mono" style="font-size:12.5px;color:var(--ink-3);">Node.js &gt;= 20 · Zero Dependencies</span>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-controls">
+            <div>
+              <span class="ctrl-label">۱. انتخاب IDE / ابزار</span>
+              <div class="seg" id="clientSeg">
+                <button type="button" data-client="cursor" aria-pressed="true">Cursor (~/.cursor/mcp.json)</button>
+                <button type="button" data-client="claude-desktop" aria-pressed="false">Claude Desktop</button>
+                <button type="button" data-client="claude-code" aria-pressed="false">Claude Code (CLI)</button>
+                <button type="button" data-client="windsurf" aria-pressed="false">Windsurf</button>
+                <button type="button" data-client="antigravity" aria-pressed="false">Antigravity (mcp_config.json)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="ctrl-label">۲. نوع پلن کلید API</span>
+              <div class="seg seg-row" id="planSeg">
+                <button type="button" data-plan="free" aria-pressed="true">رایگان (:free)</button>
+                <button type="button" data-plan="paid" aria-pressed="false">پرداخت به ازای مصرف</button>
+              </div>
+            </div>
+
+            <div id="pathTip" class="tip-box">
+              مسیر فایل در Cursor: <code>~/.cursor/mcp.json</code> (یا <code>.cursor/mcp.json</code> داخل پروژه). هیچ کلید واقعی در گیت commit نکنید.
+            </div>
+          </div>
+
+          <div class="terminal">
+            <div class="terminal-head">
+              <span class="terminal-title" id="configFilename">~/.cursor/mcp.json</span>
+              <button type="button" class="copy-btn" id="copyBtn">کپی کانفیگ</button>
+            </div>
+            <pre><code id="codeOutput"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>۴ ابزار آماده MCP + پرامپت‌ها و راهنما</h2>
+            <p>پس از اضافه کردن سرور، کافی است به زبان طبیعی در چت IDE خود درخواست بدهید.</p>
+          </div>
+        </div>
+        <div class="tools-grid">
+          <div class="t-card">
+            <div class="t-head">
+              <h3><code>iranrouter_list_models</code></h3>
+              <span class="pill-free">هزینه توکن: صفر</span>
+            </div>
+            <p>جست‌وجو و فیلتر زنده در ۵۷۰+ مدل ایران روتر بر اساس کلمه کلیدی، ارائه‌دهنده (<code>deepseek</code>، <code>anthropic</code>، <code>google</code>) و فیلتر مدل‌های رایگان.</p>
+            <div class="t-prompt">نمونه در چت: «مدل‌های رایگان DeepSeek در ایران روتر رو لیست کن»</div>
+          </div>
+
+          <div class="t-card accent">
+            <div class="t-head">
+              <h3><code>iranrouter_ask_model</code></h3>
+              <span class="pill-paid">نظر دوم / کدریویو</span>
+            </div>
+            <p>ارسال یک سوال، خطا یا قطعه کد به هر مدل دلخواه ایران روتر برای گرفتن Second Opinion با محافظ پلن و سقف امن <code>maxTokens</code>.</p>
+            <div class="t-prompt">نمونه در چت: «این تابع احراز هویت رو با Claude Sonnet 4.6 از ایران روتر بررسی امنیتی کن»</div>
+          </div>
+
+          <div class="t-card accent">
+            <div class="t-head">
+              <h3><code>iranrouter_compare_models</code></h3>
+              <span class="pill-paid">مقایسه موازی ۲ تا ۳ مدل</span>
+            </div>
+            <p>اجرای هم‌زمان یک پرامپت روی ۲ تا ۳ مدل با <code>Promise.allSettled</code> و گزارش زمان پاسخ (<code>latencyMs</code>)، مصرف توکن و پاسخ هر مدل کنار هم.</p>
+            <div class="t-prompt">نمونه در چت: «پاسخ DeepSeek و Gemini رو روی این معماری دیتابیس مقایسه کن»</div>
+          </div>
+
+          <div class="t-card">
+            <div class="t-head">
+              <h3><code>iranrouter_check_health</code></h3>
+              <span class="pill-free">هزینه توکن: صفر</span>
+            </div>
+            <p>اعتبارسنجی کلید <code>ir-</code>، نشانی <code>/v1</code>، پلن فعال و تست پینگ زنده <code>GET /v1/models</code> بدون مصرف حتی یک توکن.</p>
+            <div class="t-prompt">نمونه در چت: «سلامت اتصال ایران روتر من رو چک کن»</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagrams">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>معماری MCP و جریان مقایسه مدل‌ها</h2>
+            <p>ارتباط کاملاً محلی روی <code>stdio</code> با صفر وابستگی خارجی و سانسور خودکار کلید در تمام خروجی‌ها.</p>
+          </div>
+        </div>
+
+        <article class="diagram-card">
+          <div class="diagram-bar">
+            <h3>۱. معماری سرور MCP و لایه امنیتی ایران روتر</h3>
+            <span class="diagram-tag">mcp-architecture.svg</span>
+          </div>
+          <div class="diagram-body">
+            <img src="./assets/mcp-architecture.svg" alt="معماری سرور MCP ایران روتر">
+          </div>
+        </article>
+
+        <article class="diagram-card">
+          <div class="diagram-bar">
+            <h3>۲. جریان مقایسه هم‌زمان مدل‌ها (Second Opinion)</h3>
+            <span class="diagram-tag">second-opinion-flow.svg</span>
+          </div>
+          <div class="diagram-body">
+            <img src="./assets/second-opinion-flow.svg" alt="جریان مقایسه هم‌زمان مدل‌ها در MCP">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>راهنمای سریع رفع خطاهای رایج</h2>
+            <p>مهم‌ترین نکات هنگام اتصال سرور MCP به Cursor، Claude Desktop و Windsurf.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>خطا / نشانه</th>
+                <th>دلیل رایج</th>
+                <th>راه‌حل</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge-err">401 Unauthorized</span></td>
+                <td>کلید <code>IRANROUTER_API_KEY</code> در بخش <code>env</code> کانفیگ MCP اشتباه یا خالی است.</td>
+                <td>کلید فعال با پیشوند <code>ir-</code> را از <a href="https://iranrouter.com/fa">iranrouter.com</a> کپی کنید و سرور MCP را ری‌لود کنید.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-err">403 model_plan_only</span></td>
+                <td>کلید اعتباری است اما مدل با پسوند <code>:free</code> ارسال شده.</td>
+                <td>مقدار <code>IRANROUTER_PLAN</code> را روی <code>"paid"</code> بگذارید و پسوند <code>:free</code> را حذف کنید.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-err">spawn node ENOENT</span></td>
+                <td>برنامه‌های دسکتاپ روی macOS/Windows گاهی مسیر <code>node</code> را در PATH نمی‌بینند.</td>
+                <td>مسیر کامل باینری <code>node</code> را در فیلد <code>command</code> قرار دهید (مثلاً <code>C:\\Program Files\\nodejs\\node.exe</code> یا <code>/usr/local/bin/node</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="badge-err">Base URL ends with /anthropic</span></td>
+                <td>نشانی Claude Code اشتباهاً برای سرور MCP وارد شده است.</td>
+                <td>نشانی پایه این سرور همیشه <code>https://iranrouter.com/v1</code> است.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>سایر پروژه‌های متن‌باز ایران روتر</h2>
+            <p>مجموعه ابزارها، نمونه‌کدها و قالب‌های آماده برای توسعه‌دهندگان ایرانی.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://iranrouter.github.io/">بازگشت به پرتال اصلی</a>
+        </div>
+        <div class="repo-grid">
+          <a class="repo-card" href="https://iranrouter.github.io/iranrouter-ai-sdk-provider/">
+            <strong>IranRouter/iranrouter-ai-sdk-provider</strong>
+            <span>پروایدر رسمی TypeScript برای Vercel AI SDK و Next.js App Router.</span>
+          </a>
+          <a class="repo-card" href="https://iranrouter.github.io/ai-coding-setup/">
+            <strong>IranRouter/ai-coding-setup</strong>
+            <span>تنظیم سریع Cursor، Claude Code، opencode، Codex و Cline.</span>
+          </a>
+          <a class="repo-card" href="https://iranrouter.github.io/langchain-iranrouter/">
+            <strong>IranRouter/langchain-iranrouter</strong>
+            <span>اتصال امن LangChain، زنجیره‌های LCEL و RAG فارسی.</span>
+          </a>
+          <a class="repo-card" href="https://iranrouter.github.io/langgraph-iranrouter/">
+            <strong>IranRouter/langgraph-iranrouter</strong>
+            <span>ایجنت‌های حالت‌دار LangGraph، گارد StepBudget و Corrective RAG فارسی.</span>
+          </a>
+          <a class="repo-card" href="https://iranrouter.github.io/awesome-ai-iran/">
+            <strong>IranRouter/awesome-ai-iran</strong>
+            <span>فهرست کیوریت‌شده منابع هوش مصنوعی فارسی و ایرانی.</span>
+          </a>
+          <a class="repo-card" href="https://github.com/IranRouter/examples">
+            <strong>IranRouter/examples</strong>
+            <span>نمونه‌کدهای آماده Python، Node.js و Go با تست آفلاین.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-in">
+      <span>© ۱۴۰۵ ایران روتر — تنها وب‌سایت رسمی: <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=iranrouter-mcp-server&amp;utm_content=footer">iranrouter.com</a></span>
+      <span>مجوز MIT · طراحی‌شده با فونت وزیرمتن (Vazirmatn)</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+
+      function applyTheme(mode) {
+        if (mode === "dark" || mode === "light") {
+          root.setAttribute("data-theme", mode);
+          themeBtn.textContent = mode === "dark" ? "تم روشن" : "تم تیره";
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          themeBtn.textContent = prefersDark ? "تم روشن" : "تم تیره";
+        }
+      }
+
+      try { applyTheme(localStorage.getItem("ir-theme")); } catch (_) { applyTheme(null); }
+
+      themeBtn.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const next = current ? (current === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+        applyTheme(next);
+        try { localStorage.setItem("ir-theme", next); } catch (_) {}
+      });
+
+      const state = { client: "cursor", plan: "free" };
+      const meta = {
+        cursor: {
+          file: "~/.cursor/mcp.json",
+          tip: "در Cursor فایل ~/.cursor/mcp.json (یا .cursor/mcp.json داخل پروژه) را باز کرده و این کانفیگ را قرار دهید."
+        },
+        "claude-desktop": {
+          file: "claude_desktop_config.json",
+          tip: "در macOS داخل ~/Library/Application Support/Claude/ و در Windows داخل %APPDATA%\\Claude\\claude_desktop_config.json ذخیره کنید."
+        },
+        "claude-code": {
+          file: "Terminal (Claude Code CLI)",
+          tip: "این دستور را مستقیم در ترمینال اجرا کنید تا سرور MCP ایران روتر به Claude Code اضافه شود."
+        },
+        windsurf: {
+          file: "~/.codeium/windsurf/mcp_config.json",
+          tip: "در Windsurf مسیر ~/.codeium/windsurf/mcp_config.json را ویرایش و سپس پنجره را Reload کنید."
+        },
+        antigravity: {
+          file: "~/.gemini/antigravity/mcp_config.json",
+          tip: "در Antigravity تنظیمات MCP را در ~/.gemini/antigravity/mcp_config.json ذخیره کنید."
+        }
+      };
+
+      function buildConfig() {
+        if (state.client === "claude-code") {
+          return [
+            'claude mcp add iranrouter \\',
+            '  -e IRANROUTER_API_KEY="ir-..." \\',
+            '  -e IRANROUTER_PLAN="' + state.plan + '" \\',
+            '  -- node /absolute/path/to/iranrouter-mcp-server/bin/iranrouter-mcp.mjs'
+          ].join("\n");
+        }
+        return JSON.stringify(
+          {
+            mcpServers: {
+              iranrouter: {
+                command: "node",
+                args: ["/absolute/path/to/iranrouter-mcp-server/bin/iranrouter-mcp.mjs"],
+                env: {
+                  IRANROUTER_API_KEY: "ir-...",
+                  IRANROUTER_PLAN: state.plan
+                }
+              }
+            }
+          },
+          null,
+          2
+        );
+      }
+
+      const codeOutput = document.getElementById("codeOutput");
+      const configFilename = document.getElementById("configFilename");
+      const pathTip = document.getElementById("pathTip");
+
+      function renderBuilder() {
+        const info = meta[state.client];
+        configFilename.textContent = info.file;
+        pathTip.textContent = info.tip;
+        codeOutput.textContent = buildConfig();
+      }
+
+      function bindSeg(id, key, attr) {
+        const container = document.getElementById(id);
+        container.addEventListener("click", function (ev) {
+          const btn = ev.target.closest("button");
+          if (!btn) return;
+          const val = btn.getAttribute(attr);
+          if (!val) return;
+          state[key] = val;
+          container.querySelectorAll("button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderBuilder();
+        });
+      }
+
+      bindSeg("clientSeg", "client", "data-client");
+      bindSeg("planSeg", "plan", "data-plan");
+      renderBuilder();
+
+      const copyBtn = document.getElementById("copyBtn");
+      copyBtn.addEventListener("click", function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(codeOutput.textContent || "").then(function () {
+          copyBtn.textContent = "کپی شد!";
+          setTimeout(function () { copyBtn.textContent = "کپی کانفیگ"; }, 1400);
+        }).catch(function () {});
+      });
+    })();
+  </script>
+</body>
+</html>

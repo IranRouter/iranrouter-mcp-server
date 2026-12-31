@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101829"/>
+      <stop offset="55%" stop-color="#1d3563"/>
+      <stop offset="100%" stop-color="#101829"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="16%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#c7682b" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#c7682b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#glow)"/>
+  <rect x="20" y="20" width="1160" height="280" stroke="#8fb0ee" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="20" y1="90" x2="1180" y2="90"/>
+    <line x1="20" y1="230" x2="1180" y2="230"/>
+    <line x1="760" y1="20" x2="760" y2="300"/>
+  </g>
+  <g transform="translate(68 72)">
+    <rect width="64" height="64" fill="#27457f" stroke="#8fb0ee" stroke-opacity="0.5"/>
+    <path d="M18 32H28M36 32H46M32 18V26M32 38V46" stroke="#ffffff" stroke-width="2.4"/>
+    <rect x="25" y="25" width="14" height="14" fill="#c7682b" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+  <text x="154" y="99" fill="#f0a35e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">MODEL CONTEXT PROTOCOL (MCP · STDIO)</text>
+  <text x="154" y="138" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="38" font-weight="800">iranrouter-mcp-server</text>
+  <text x="68" y="190" fill="#c8d4ec" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15.5">Zero-dep MCP server for Cursor, Claude Desktop, Windsurf &amp; Antigravity</text>
+  <g transform="translate(68 220)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">
+    <rect width="142" height="32" fill="#27457f" stroke="#8fb0ee" stroke-opacity="0.45"/>
+    <text x="71" y="21" text-anchor="middle" fill="#ffffff">Zero Deps</text>
+    <rect x="154" width="156" height="32" fill="#c7682b"/>
+    <text x="232" y="21" text-anchor="middle" fill="#ffffff">4 MCP Tools</text>
+    <rect x="322" width="176" height="32" fill="#17243e" stroke="#8fb0ee" stroke-opacity="0.4"/>
+    <text x="410" y="21" text-anchor="middle" fill="#8fb0ee">Compare 3 Models</text>
+    <rect x="510" width="156" height="32" fill="#17243e" stroke="#f0a35e" stroke-opacity="0.5"/>
+    <text x="588" y="21" text-anchor="middle" fill="#f0a35e">570+ Models · ir-</text>
+  </g>
+  <g transform="translate(804 54)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
+    <rect width="336" height="212" fill="#0d1322" stroke="#364667" stroke-width="1.5"/>
+    <rect width="336" height="30" fill="#182238"/>
+    <circle cx="18" cy="15" r="4" fill="#c7682b"/>
+    <circle cx="34" cy="15" r="4" fill="#f0a35e"/>
+    <circle cx="50" cy="15" r="4" fill="#5cd094"/>
+    <text x="72" y="19" fill="#9fb2d6" font-size="12">mcp.json (Cursor / Claude)</text>
+    <text x="16" y="56" fill="#8fb0ee">"iranrouter"</text><text x="116" y="56" fill="#e8ecf5">: {</text>
+    <text x="28" y="78" fill="#c8d4ec">"command":</text><text x="112" y="78" fill="#f0a35e">"node"</text><text x="162" y="78" fill="#c8d4ec">,</text>
+    <text x="28" y="100" fill="#c8d4ec">"args": [</text><text x="104" y="100" fill="#5cd094">"iranrouter-mcp.mjs"</text><text x="266" y="100" fill="#c8d4ec">],</text>
+    <text x="28" y="122" fill="#c8d4ec">"env": {</text>
+    <text x="42" y="144" fill="#8fb0ee">"IRANROUTER_API_KEY"</text><text x="206" y="144" fill="#f0a35e">: "ir-..."</text>
+    <text x="42" y="166" fill="#8fb0ee">"IRANROUTER_PLAN"</text><text x="184" y="166" fill="#f0a35e">: "free"</text>
+    <text x="28" y="188" fill="#c8d4ec">}</text>
+    <text x="16" y="204" fill="#e8ecf5">}</text>
+  </g>
+</svg>

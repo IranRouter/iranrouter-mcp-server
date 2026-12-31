@@ -1,0 +1,30 @@
+name: Live Smoke Check (Manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-read-only:
+    name: Read-only GET /v1/models health check
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run iranrouter_check_health (zero token cost)
+        env:
+          IRANROUTER_API_KEY: ${{ secrets.IRANROUTER_API_KEY }}
+          IRANROUTER_BASE_URL: ${{ vars.IRANROUTER_BASE_URL }}
+        run: |
+          if [ -z "${IRANROUTER_API_KEY:-}" ]; then
+            echo "IRANROUTER_API_KEY secret is not configured; skipping live smoke check."
+            exit 0
+          fi
+          npm run smoke
