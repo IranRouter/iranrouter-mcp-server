@@ -3,7 +3,7 @@
   "name": "io.github.IranRouter/mcp-server",
   "title": "IranRouter MCP Server",
   "description": "Zero-dep MCP server for IranRouter (500+ AI models): search, second opinion, compare, and health.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/IranRouter/iranrouter-mcp-server",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "identifier": "@iranrouter/mcp-server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       },

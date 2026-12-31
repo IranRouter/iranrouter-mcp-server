@@ -50,9 +50,10 @@
 
 ### نصب و راه‌اندازی سریع
 
+بدون نیاز به کلون یا نصب دستی، مستقیم با `npx` اجرا می‌شود:
+
 ```bash
-git clone https://github.com/IranRouter/iranrouter-mcp-server.git
-node ./iranrouter-mcp-server/bin/iranrouter-mcp.mjs --version
+npx -y @iranrouter/mcp-server --version
 ```
 
 و اضافه کردن به فایل کانفیگ MCP (مثلاً `~/.cursor/mcp.json` یا `claude_desktop_config.json`):
@@ -61,8 +62,8 @@ node ./iranrouter-mcp-server/bin/iranrouter-mcp.mjs --version
 {
   "mcpServers": {
     "iranrouter": {
-      "command": "node",
-      "args": ["/absolute/path/to/iranrouter-mcp-server/bin/iranrouter-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "@iranrouter/mcp-server"],
       "env": {
         "IRANROUTER_API_KEY": "ir-...",
         "IRANROUTER_PLAN": "free"

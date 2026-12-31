@@ -725,15 +725,15 @@
             'claude mcp add iranrouter \\',
             '  -e IRANROUTER_API_KEY="ir-..." \\',
             '  -e IRANROUTER_PLAN="' + state.plan + '" \\',
-            '  -- node /absolute/path/to/iranrouter-mcp-server/bin/iranrouter-mcp.mjs'
+            '  -- npx -y @iranrouter/mcp-server'
           ].join("\n");
         }
         return JSON.stringify(
           {
             mcpServers: {
               iranrouter: {
-                command: "node",
-                args: ["/absolute/path/to/iranrouter-mcp-server/bin/iranrouter-mcp.mjs"],
+                command: "npx",
+                args: ["-y", "@iranrouter/mcp-server"],
                 env: {
                   IRANROUTER_API_KEY: "ir-...",
                   IRANROUTER_PLAN: state.plan
