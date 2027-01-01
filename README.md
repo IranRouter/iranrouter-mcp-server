@@ -15,6 +15,7 @@
   <img alt="Node 20+" src="https://img.shields.io/badge/Node-20%2B-101829?style=flat-square">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-Zero-176b43?style=flat-square">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-465268?style=flat-square">
+  <a href="https://www.tensorblock.co/mcp/servers/github-iranrouter-iranrouter-mcp-server-38890138"><img src="https://mcp-index.tensorblock.co/v1/servers/github-iranrouter-iranrouter-mcp-server-38890138/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
